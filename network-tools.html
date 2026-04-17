@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NetTools">
+<meta name="theme-color" content="#4f98a3">
+<link rel="apple-touch-icon" href="icon-192.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Network Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,[data-theme="light"]{--color-bg:#f7f6f2;--color-surface:#f9f8f5;--color-surface-2:#fbfbf9;--color-surface-offset:#f0ede8;--color-surface-dynamic:#e6e4df;--color-divider:#dcd9d5;--color-border:#d4d1ca;--color-text:#28251d;--color-text-muted:#7a7974;--color-text-faint:#bab9b4;--color-text-inverse:#f9f8f4;--color-primary:#01696f;--color-primary-hover:#0c4e54;--color-primary-highlight:#cedcd8;--color-success:#437a22;--color-success-hover:#2e5c10;--color-success-highlight:#d4dfcc;--color-error:#a12c7b;--color-error-highlight:#e0ced7;--color-warning:#964219;--color-warning-highlight:#ddcfc6;--color-blue:#006494;--color-blue-highlight:#c6d8e4;--color-gold:#d19900;--color-gold-highlight:#e9e0c6;--color-purple:#7a39bb;--color-purple-highlight:#dacfde;--color-orange:#da7101;--color-orange-highlight:#e7d7c4;--shadow-sm:0 1px 2px oklch(0.2 0.01 80/.06);--shadow-md:0 4px 12px oklch(0.2 0.01 80/.08);--shadow-lg:0 12px 32px oklch(0.2 0.01 80/.12);--radius-sm:.375rem;--radius-md:.5rem;--radius-lg:.75rem;--radius-xl:1rem;--radius-full:9999px;--tr:180ms cubic-bezier(.16,1,.3,1);--s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.25rem;--s6:1.5rem;--s8:2rem;--s10:2.5rem;--s12:3rem;--s16:4rem;--tx:clamp(.75rem,.7rem + .25vw,.875rem);--ts:clamp(.875rem,.8rem + .35vw,1rem);--tb:clamp(1rem,.95rem + .25vw,1.125rem);--tl:clamp(1.125rem,1rem + .75vw,1.5rem);--tx1:clamp(1.5rem,1.2rem + 1.25vw,2.25rem);--font-body:'IBM Plex Sans Arabic','Segoe UI',sans-serif;--font-mono:'IBM Plex Mono','Courier New',monospace}
+[data-theme="dark"]{--color-bg:#131312;--color-surface:#1a1918;--color-surface-2:#1f1e1d;--color-surface-offset:#242322;--color-surface-dynamic:#2d2c2a;--color-divider:#2a2927;--color-border:#363533;--color-text:#d0cfc9;--color-text-muted:#797876;--color-text-faint:#4d4c4b;--color-text-inverse:#1a1918;--color-primary:#4f98a3;--color-primary-hover:#227f8b;--color-primary-highlight:#1e3535;--color-success:#6daa45;--color-success-hover:#4d8f25;--color-success-highlight:#243320;--color-error:#d163a7;--color-error-highlight:#3d2438;--color-warning:#bb653b;--color-warning-highlight:#3d2a1e;--color-blue:#5591c7;--color-blue-highlight:#1a2e40;--color-gold:#e8af34;--color-gold-highlight:#362e18;--color-purple:#a86fdf;--color-purple-highlight:#2d2040;--color-orange:#fdab43;--color-orange-highlight:#3a2610;--shadow-sm:0 1px 2px oklch(0 0 0/.25);--shadow-md:0 4px 12px oklch(0 0 0/.35);--shadow-lg:0 12px 32px oklch(0 0 0/.5)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{min-height:100dvh;font-family:var(--font-body);font-size:var(--tb);color:var(--color-text);background:var(--color-bg);line-height:1.6}
+input,button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+.app-shell{display:grid;grid-template-rows:56px 1fr;min-height:100dvh}
+.header{background:var(--color-surface);border-bottom:1px solid oklch(from var(--color-text) l c h/.08);display:flex;align-items:center;justify-content:space-between;padding:0 var(--s6);box-shadow:var(--shadow-sm);position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:var(--s3);font-weight:700;font-size:var(--tb);color:var(--color-text);letter-spacing:-.01em}
+.logo svg{color:var(--color-primary)}
+.theme-toggle{width:36px;height:36px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;color:var(--color-text-muted);transition:all var(--tr)}
+.theme-toggle:hover{background:var(--color-surface-offset);color:var(--color-text)}
+.main-content{display:grid;grid-template-columns:220px 1fr;overflow:hidden;height:calc(100dvh - 56px)}
+.sidebar{background:var(--color-surface);border-left:1px solid oklch(from var(--color-text) l c h/.07);padding:var(--s4) var(--s3);overflow-y:auto;display:flex;flex-direction:column;gap:var(--s1)}
+.nav-label{font-size:var(--tx);font-weight:600;color:var(--color-text-faint);text-transform:uppercase;letter-spacing:.08em;padding:var(--s3) var(--s3) var(--s2)}
+.nav-btn{width:100%;display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s3);border-radius:var(--radius-md);font-size:var(--ts);color:var(--color-text-muted);font-weight:500;transition:all var(--tr);text-align:right}
+.nav-btn:hover{background:var(--color-surface-offset);color:var(--color-text)}
+.nav-btn.active{background:var(--color-primary-highlight);color:var(--color-primary);font-weight:600}
+.page-area{overflow-y:auto;padding:var(--s8);background:var(--color-bg)}
+.page{display:none}.page.active{display:block}
+.page-header{margin-bottom:var(--s8)}
+.page-title{font-size:var(--tx1);font-weight:700;color:var(--color-text);letter-spacing:-.02em;line-height:1.1}
+.page-subtitle{font-size:var(--ts);color:var(--color-text-muted);margin-top:var(--s1)}
+.card{background:var(--color-surface);border:1px solid oklch(from var(--color-text) l c h/.07);border-radius:var(--radius-xl);padding:var(--s6);box-shadow:var(--shadow-sm)}
+.card+.card{margin-top:var(--s4)}
+.card-title{font-size:var(--tb);font-weight:600;color:var(--color-text);margin-bottom:var(--s4);display:flex;align-items:center;gap:var(--s2)}
+.form-group{margin-bottom:var(--s4)}
+.form-label{display:block;font-size:var(--ts);font-weight:500;color:var(--color-text-muted);margin-bottom:var(--s2)}
+.form-input{width:100%;padding:var(--s3) var(--s4);background:var(--color-surface-offset);border:1px solid oklch(from var(--color-text) l c h/.1);border-radius:var(--radius-md);font-size:var(--ts);color:var(--color-text);outline:none;transition:all var(--tr);font-family:var(--font-mono)}
+.form-input:focus{border-color:var(--color-primary);background:var(--color-surface-2);box-shadow:0 0 0 3px oklch(from var(--color-primary) l c h/.15)}
+.form-input::placeholder{color:var(--color-text-faint)}
+select.form-input{cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);padding:var(--s3) var(--s5);border-radius:var(--radius-md);font-size:var(--ts);font-weight:600;transition:all var(--tr);cursor:pointer;border:none}
+.btn-primary{background:var(--color-primary);color:#fff}
+.btn-primary:hover{background:var(--color-primary-hover)}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:var(--s3);margin-top:var(--s4)}
+.result-item{background:var(--color-surface-offset);border-radius:var(--radius-lg);padding:var(--s4);border:1px solid oklch(from var(--color-text) l c h/.06)}
+.result-label{font-size:var(--tx);font-weight:600;color:var(--color-text-faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:var(--s1)}
+.result-value{font-family:var(--font-mono);font-size:var(--ts);font-weight:600;color:var(--color-primary);word-break:break-all}
+.result-value.suc{color:var(--color-success)}.result-value.war{color:var(--color-warning)}.result-value.err{color:var(--color-error)}
+.badge{display:inline-flex;align-items:center;padding:2px var(--s2);border-radius:var(--radius-full);font-size:var(--tx);font-weight:600}
+.bp{background:var(--color-primary-highlight);color:var(--color-primary)}
+.bs{background:var(--color-success-highlight);color:var(--color-success)}
+.bw{background:var(--color-warning-highlight);color:var(--color-warning)}
+.be{background:var(--color-error-highlight);color:var(--color-error)}
+.bb{background:var(--color-blue-highlight);color:var(--color-blue)}
+.bg2{background:var(--color-gold-highlight);color:var(--color-gold)}
+.bpu{background:var(--color-purple-highlight);color:var(--color-purple)}
+.ref-table{width:100%;border-collapse:collapse;font-size:var(--ts)}
+.ref-table th{text-align:right;padding:var(--s3) var(--s4);font-size:var(--tx);font-weight:600;color:var(--color-text-faint);text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid var(--color-divider)}
+.ref-table td{padding:var(--s3) var(--s4);border-bottom:1px solid oklch(from var(--color-text) l c h/.05);vertical-align:middle}
+.ref-table tr:last-child td{border-bottom:none}
+.ref-table tr:hover td{background:var(--color-surface-offset)}
+.mono{font-family:var(--font-mono);font-size:var(--tx)}
+.cidr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:var(--s3)}
+.cidr-item{background:var(--color-surface);border:1px solid oklch(from var(--color-text) l c h/.07);border-radius:var(--radius-lg);padding:var(--s4);display:flex;align-items:center;gap:var(--s4)}
+.cidr-prefix{font-family:var(--font-mono);font-size:var(--tl);font-weight:700;color:var(--color-primary);min-width:48px;text-align:center}
+.cidr-info{flex:1}
+.cidr-mask{font-family:var(--font-mono);font-size:var(--ts);font-weight:600;color:var(--color-text)}
+.cidr-hosts{font-size:var(--tx);color:var(--color-text-muted);margin-top:2px}
+.osi-layers{display:flex;flex-direction:column;gap:var(--s2)}
+.osi-layer{display:grid;grid-template-columns:36px 150px 1fr;align-items:center;gap:var(--s4);padding:var(--s3) var(--s4);border-radius:var(--radius-lg);background:var(--color-surface-offset);border:1px solid oklch(from var(--color-text) l c h/.06)}
+.osi-num{font-family:var(--font-mono);font-size:var(--tb);font-weight:700;text-align:center;width:32px;height:32px;border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;background:var(--color-surface-dynamic)}
+.osi-name{font-weight:600;font-size:var(--ts)}
+.osi-proto{font-size:var(--tx);font-family:var(--font-mono);color:var(--color-text-faint);margin-top:2px}
+.osi-desc{font-size:var(--tx);color:var(--color-text-muted)}
+.copy-btn{font-size:10px;padding:2px var(--s2);border-radius:var(--radius-sm);color:var(--color-text-muted);transition:all var(--tr);border:1px solid oklch(from var(--color-text) l c h/.1);cursor:pointer;background:none}
+.copy-btn:hover{color:var(--color-primary);border-color:var(--color-primary)}
+.tabs{display:flex;gap:var(--s1);margin-bottom:var(--s4);flex-wrap:wrap}
+.tab-btn{padding:var(--s2) var(--s4);border-radius:var(--radius-md);font-size:var(--ts);font-weight:500;color:var(--color-text-muted);transition:all var(--tr);border:1px solid transparent}
+.tab-btn:hover{background:var(--color-surface-offset);color:var(--color-text)}
+.tab-btn.active{background:var(--color-primary-highlight);color:var(--color-primary);border-color:oklch(from var(--color-primary) l c h/.2)}
+.search-bar{display:flex;gap:var(--s2);margin-bottom:var(--s4)}
+.search-input{flex:1}
+.alert{padding:var(--s3) var(--s4);border-radius:var(--radius-md);font-size:var(--ts);display:flex;align-items:flex-start;gap:var(--s3);margin-top:var(--s4)}
+.ae{background:var(--color-error-highlight);color:var(--color-error)}
+.as2{background:var(--color-success-highlight);color:var(--color-success)}
+.binary-display{font-family:var(--font-mono);font-size:var(--tx);background:var(--color-surface-offset);padding:var(--s4);border-radius:var(--radius-lg);line-height:2.2;border:1px solid oklch(from var(--color-text) l c h/.07);word-break:break-all;letter-spacing:.05em}
+.b1{color:var(--color-primary);font-weight:700}.b0{color:var(--color-text-faint)}.bsep{color:var(--color-divider);margin:0 4px}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--color-border);border-radius:var(--radius-full)}
+@media(max-width:768px){.main-content{grid-template-columns:1fr;grid-template-rows:auto 1fr}.sidebar{flex-direction:row;overflow-x:auto;padding:var(--s2);height:auto;border-left:none;border-bottom:1px solid var(--color-divider)}.nav-label{display:none}.nav-btn{flex-direction:column;gap:var(--s1);font-size:10px;padding:var(--s2);min-width:60px;text-align:center}.page-area{padding:var(--s4)}.osi-layer{grid-template-columns:32px 1fr}.osi-desc,.osi-proto{display:none}.result-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+<header class="header">
+  <div class="logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-label="Network Tools">
+      <circle cx="14" cy="14" r="3" fill="currentColor"/>
+      <circle cx="4" cy="7" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="24" cy="7" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="4" cy="21" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+      <circle cx="24" cy="21" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="14" y1="14" x2="4" y2="7" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.5"/>
+      <line x1="14" y1="14" x2="24" y2="7" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.5"/>
+      <line x1="14" y1="14" x2="4" y2="21" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.5"/>
+      <line x1="14" y1="14" x2="24" y2="21" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 1.5"/>
+    </svg>
+    Network Tools
+  </div>
+  <button class="theme-toggle" data-theme-toggle aria-label="تبديل الوضع">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+  </button>
+</header>
+<div class="main-content">
+<nav class="sidebar">
+  <div class="nav-label">الأدوات</div>
+  <button class="nav-btn active" onclick="nav('subnet',this)">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+    Subnet Calc
+  </button>
+  <button class="nav-btn" onclick="nav('ipinfo',this)">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    IP Info
+  </button>
+  <button class="nav-btn" onclick="nav('cidr',this)">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    CIDR Reference
+  </button>
+  <button class="nav-btn" onclick="nav('ports',this)">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Ports Reference
+  </button>
+  <button class="nav-btn" onclick="nav('osi',this)">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="3" rx="1"/><rect x="3" y="8" width="18" height="3" rx="1"/><rect x="3" y="13" width="18" height="3" rx="1"/><rect x="3" y="18" width="18" height="3" rx="1"/></svg>
+    OSI Model
+  </button>
+  <button class="nav-btn" onclick="nav('binary',this)">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><rect x="8" y="2" width="14" height="10" rx="2"/><path d="m9 9 2 2 4-4"/></svg>
+    IP to Binary
+  </button>
+</nav>
+<main class="page-area">
+
+<!-- SUBNET -->
+<div class="page active" id="page-subnet">
+  <div class="page-header">
+    <div class="page-title">Subnet Calculator</div>
+    <div class="page-subtitle">احسب معلومات الشبكة من IP وSubnet Mask</div>
+  </div>
+  <div class="card">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+      إدخال البيانات
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="ip-input">IP Address</label>
+      <input class="form-input" id="ip-input" type="text" placeholder="مثال: 192.168.1.50" value="192.168.1.50">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="mask-select">CIDR / Subnet Mask</label>
+      <select class="form-input" id="mask-select">
+        <option value="8">/8 — 255.0.0.0</option>
+        <option value="9">/9 — 255.128.0.0</option>
+        <option value="10">/10 — 255.192.0.0</option>
+        <option value="11">/11 — 255.224.0.0</option>
+        <option value="12">/12 — 255.240.0.0</option>
+        <option value="13">/13 — 255.248.0.0</option>
+        <option value="14">/14 — 255.252.0.0</option>
+        <option value="15">/15 — 255.254.0.0</option>
+        <option value="16">/16 — 255.255.0.0</option>
+        <option value="17">/17 — 255.255.128.0</option>
+        <option value="18">/18 — 255.255.192.0</option>
+        <option value="19">/19 — 255.255.224.0</option>
+        <option value="20">/20 — 255.255.240.0</option>
+        <option value="21">/21 — 255.255.248.0</option>
+        <option value="22">/22 — 255.255.252.0</option>
+        <option value="23">/23 — 255.255.254.0</option>
+        <option value="24" selected>/24 — 255.255.255.0</option>
+        <option value="25">/25 — 255.255.255.128</option>
+        <option value="26">/26 — 255.255.255.192</option>
+        <option value="27">/27 — 255.255.255.224</option>
+        <option value="28">/28 — 255.255.255.240</option>
+        <option value="29">/29 — 255.255.255.248</option>
+        <option value="30">/30 — 255.255.255.252</option>
+        <option value="31">/31 — 255.255.255.254</option>
+        <option value="32">/32 — 255.255.255.255</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" onclick="calcSubnet()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      احسب
+    </button>
+  </div>
+  <div id="subnet-result"></div>
+</div>
+
+<!-- IP INFO -->
+<div class="page" id="page-ipinfo">
+  <div class="page-header">
+    <div class="page-title">IP Info</div>
+    <div class="page-subtitle">تحليل نوع ونطاق أي IP address</div>
+  </div>
+  <div class="card">
+    <div class="form-group">
+      <label class="form-label" for="ipinfo-input">أدخل IP Address</label>
+      <input class="form-input" id="ipinfo-input" type="text" placeholder="مثال: 10.0.0.1 أو 172.16.5.1">
+    </div>
+    <button class="btn btn-primary" onclick="analyzeIP()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      تحليل
+    </button>
+  </div>
+  <div id="ipinfo-result"></div>
+  <div class="card" style="margin-top:var(--s4)">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      نطاقات IP Classes
+    </div>
+    <div style="overflow-x:auto">
+    <table class="ref-table">
+      <thead><tr><th>Class</th><th>النطاق</th><th>Default Mask</th><th>الاستخدام</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge be">Class A</span></td><td class="mono">1.0.0.0 – 126.255.255.255</td><td class="mono">/8</td><td>شبكات ضخمة جداً</td></tr>
+        <tr><td><span class="badge bw">Loopback</span></td><td class="mono">127.0.0.0 – 127.255.255.255</td><td class="mono">—</td><td>Localhost داخلي</td></tr>
+        <tr><td><span class="badge bg2">Class B</span></td><td class="mono">128.0.0.0 – 191.255.255.255</td><td class="mono">/16</td><td>شبكات متوسطة</td></tr>
+        <tr><td><span class="badge bp">Class C</span></td><td class="mono">192.0.0.0 – 223.255.255.255</td><td class="mono">/24</td><td>شبكات صغيرة</td></tr>
+        <tr><td><span class="badge bpu">Class D</span></td><td class="mono">224.0.0.0 – 239.255.255.255</td><td class="mono">—</td><td>Multicast</td></tr>
+        <tr><td><span class="badge bb">Class E</span></td><td class="mono">240.0.0.0 – 255.255.255.255</td><td class="mono">—</td><td>محجوز / تجريبي</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- CIDR -->
+<div class="page" id="page-cidr">
+  <div class="page-header">
+    <div class="page-title">CIDR Reference</div>
+    <div class="page-subtitle">جدول مرجع سريع لجميع CIDR prefixes وعدد الـ hosts</div>
+  </div>
+  <div class="cidr-grid" id="cidr-grid"></div>
+</div>
+
+<!-- PORTS -->
+<div class="page" id="page-ports">
+  <div class="page-header">
+    <div class="page-title">Well-Known Ports</div>
+    <div class="page-subtitle">مرجع البورتات الأساسية لـ CompTIA Network+</div>
+  </div>
+  <div class="card">
+    <div class="tabs" id="ports-tabs">
+      <button class="tab-btn active" onclick="filterPorts('all',this)">الكل</button>
+      <button class="tab-btn" onclick="filterPorts('tcp',this)">TCP</button>
+      <button class="tab-btn" onclick="filterPorts('udp',this)">UDP</button>
+      <button class="tab-btn" onclick="filterPorts('both',this)">TCP+UDP</button>
+    </div>
+    <div class="search-bar">
+      <input class="form-input search-input" type="text" id="port-search" placeholder="ابحث عن بروتوكول أو رقم بورت..." oninput="searchPorts()">
+    </div>
+    <div style="overflow-x:auto">
+    <table class="ref-table">
+      <thead><tr><th>Port</th><th>Protocol</th><th>Type</th><th>الوصف</th></tr></thead>
+      <tbody id="ports-tbody"></tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- OSI -->
+<div class="page" id="page-osi">
+  <div class="page-header">
+    <div class="page-title">OSI Model</div>
+    <div class="page-subtitle">الطبقات السبع مع البروتوكولات والأجهزة</div>
+  </div>
+  <div class="card">
+    <div class="osi-layers" id="osi-layers"></div>
+  </div>
+  <div class="card" style="margin-top:var(--s4)">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      TCP/IP vs OSI
+    </div>
+    <div style="overflow-x:auto">
+    <table class="ref-table">
+      <thead><tr><th>TCP/IP Layer</th><th>OSI Layers</th><th>البروتوكولات</th></tr></thead>
+      <tbody>
+        <tr><td><span class="badge be">Application</span></td><td>7 + 6 + 5</td><td class="mono">HTTP, FTP, SMTP, DNS, DHCP</td></tr>
+        <tr><td><span class="badge bw">Transport</span></td><td>4</td><td class="mono">TCP, UDP</td></tr>
+        <tr><td><span class="badge bg2">Internet</span></td><td>3</td><td class="mono">IP, ICMP, ARP</td></tr>
+        <tr><td><span class="badge bp">Network Access</span></td><td>2 + 1</td><td class="mono">Ethernet, Wi-Fi, PPP</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- BINARY -->
+<div class="page" id="page-binary">
+  <div class="page-header">
+    <div class="page-title">IP to Binary</div>
+    <div class="page-subtitle">تحويل IP address إلى binary لفهم Subnetting بعمق</div>
+  </div>
+  <div class="card">
+    <div class="form-group">
+      <label class="form-label" for="bin-ip">أدخل IP Address</label>
+      <input class="form-input" id="bin-ip" type="text" placeholder="مثال: 192.168.10.1" oninput="convBin()">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="bin-mask">CIDR Prefix</label>
+      <select class="form-input" id="bin-mask" onchange="convBin()">
+        <option value="8">/8</option><option value="16">/16</option>
+        <option value="24" selected>/24</option><option value="25">/25</option>
+        <option value="26">/26</option><option value="27">/27</option>
+        <option value="28">/28</option><option value="29">/29</option>
+        <option value="30">/30</option>
+      </select>
+    </div>
+  </div>
+  <div id="binary-result"></div>
+  <div class="card" style="margin-top:var(--s4)">
+    <div class="card-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      جدول Binary السريع
+    </div>
+    <div style="overflow-x:auto">
+    <table class="ref-table">
+      <thead><tr><th>Decimal</th><th>Binary</th><th>Hex</th><th>CIDR</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td class="mono">00000000</td><td class="mono">00</td><td>—</td></tr>
+        <tr><td>128</td><td class="mono">10000000</td><td class="mono">80</td><td>/1 bit</td></tr>
+        <tr><td>192</td><td class="mono">11000000</td><td class="mono">C0</td><td>/2 bits</td></tr>
+        <tr><td>224</td><td class="mono">11100000</td><td class="mono">E0</td><td>/3 bits</td></tr>
+        <tr><td>240</td><td class="mono">11110000</td><td class="mono">F0</td><td>/4 bits</td></tr>
+        <tr><td>248</td><td class="mono">11111000</td><td class="mono">F8</td><td>/5 bits</td></tr>
+        <tr><td>252</td><td class="mono">11111100</td><td class="mono">FC</td><td>/6 bits</td></tr>
+        <tr><td>254</td><td class="mono">11111110</td><td class="mono">FE</td><td>/7 bits</td></tr>
+        <tr><td>255</td><td class="mono">11111111</td><td class="mono">FF</td><td>/8 bits</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+</div>
+<script>
+// THEME
+(function(){const t=document.querySelector('[data-theme-toggle]'),r=document.documentElement;let d=r.getAttribute('data-theme')||'dark';r.setAttribute('data-theme',d);const ui=()=>{if(!t)return;t.innerHTML=d==='dark'?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'};ui();t&&t.addEventListener('click',()=>{d=d==='dark'?'light':'dark';r.setAttribute('data-theme',d);ui()})})();
+
+// NAV
+function nav(id,btn){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.getElementById('page-'+id).classList.add('active');btn.classList.add('active')}
+
+// UTILS
+const ip2int=ip=>ip.split('.').reduce((a,o)=>(a<<8)+parseInt(o),0)>>>0;
+const int2ip=n=>[(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.');
+const validIP=ip=>{const p=ip.split('.');return p.length===4&&p.every(x=>!isNaN(x)&&+x>=0&&+x<=255)};
+const bin8=n=>n.toString(2).padStart(8,'0');
+function copyT(txt,btn){navigator.clipboard.writeText(txt).then(()=>{const o=btn.textContent;btn.textContent='✓';setTimeout(()=>btn.textContent=o,1500)})}
+
+// SUBNET
+function calcSubnet(){
+  const ipStr=document.getElementById('ip-input').value.trim();
+  const cidr=parseInt(document.getElementById('mask-select').value);
+  const el=document.getElementById('subnet-result');
+  if(!validIP(ipStr)){el.innerHTML='<div class="alert ae">⚠️ IP غير صحيح — تأكد من الصيغة مثل: 192.168.1.50</div>';return}
+  const ip=ip2int(ipStr);
+  const mk=cidr===0?0:(0xFFFFFFFF<<(32-cidr))>>>0;
+  const net=(ip&mk)>>>0;
+  const bcast=(net|(~mk>>>0))>>>0;
+  const fh=cidr<31?net+1:net,lh=cidr<31?bcast-1:bcast;
+  const usable=cidr===32?1:cidr===31?2:Math.pow(2,32-cidr)-2;
+  const total=Math.pow(2,32-cidr);
+  const netStr=int2ip(net),bcStr=int2ip(bcast),mkStr=int2ip(mk),wc=int2ip(~mk>>>0);
+  const cls=getClass(ipStr),priv=isPrivate(ipStr);
+  const inRange=ip>net&&ip<bcast;
+  el.innerHTML=`<div class="card" style="margin-top:var(--s4)">
+    <div class="card-title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>نتيجة — ${ipStr}/${cidr}</div>
+    <div class="result-grid">
+      <div class="result-item"><div class="result-label">Network Address</div><div class="result-value">${netStr}/${cidr} <button class="copy-btn" onclick="copyT('${netStr}/${cidr}',this)">نسخ</button></div></div>
+      <div class="result-item"><div class="result-label">Subnet Mask</div><div class="result-value">${mkStr} <button class="copy-btn" onclick="copyT('${mkStr}',this)">نسخ</button></div></div>
+      <div class="result-item"><div class="result-label">Broadcast</div><div class="result-value war">${bcStr} <button class="copy-btn" onclick="copyT('${bcStr}',this)">نسخ</button></div></div>
+      <div class="result-item"><div class="result-label">First Host</div><div class="result-value suc">${int2ip(fh)}</div></div>
+      <div class="result-item"><div class="result-label">Last Host</div><div class="result-value suc">${int2ip(lh)}</div></div>
+      <div class="result-item"><div class="result-label">Usable Hosts</div><div class="result-value">${usable.toLocaleString()}</div></div>
+      <div class="result-item"><div class="result-label">Total Addresses</div><div class="result-value">${total.toLocaleString()}</div></div>
+      <div class="result-item"><div class="result-label">Wildcard Mask</div><div class="result-value">${wc}</div></div>
+      <div class="result-item"><div class="result-label">IP Class</div><div class="result-value">${cls}</div></div>
+      <div class="result-item"><div class="result-label">IP Type</div><div class="result-value ${priv?'suc':'war'}">${priv?'🔒 Private':'🌐 Public'}</div></div>
+      <div class="result-item"><div class="result-label">في النطاق؟</div><div class="result-value ${inRange?'suc':'err'}">${inRange?'✓ نعم':'✗ لا'}</div></div>
+      <div class="result-item"><div class="result-label">Network Bits</div><div class="result-value">${cidr} bits | Host: ${32-cidr} bits</div></div>
+    </div></div>`;
+}
+
+// IP CLASS
+function getClass(ip){const f=parseInt(ip.split('.')[0]);if(f>=1&&f<=126)return'Class A';if(f===127)return'Loopback';if(f>=128&&f<=191)return'Class B';if(f>=192&&f<=223)return'Class C';if(f>=224&&f<=239)return'Class D';return'Class E'}
+function isPrivate(ip){const p=ip.split('.').map(Number);return p[0]===10||(p[0]===172&&p[1]>=16&&p[1]<=31)||(p[0]===192&&p[1]===168)}
+
+// IP INFO
+function analyzeIP(){
+  const ipStr=document.getElementById('ipinfo-input').value.trim();
+  const el=document.getElementById('ipinfo-result');
+  if(!validIP(ipStr)){el.innerHTML='<div class="alert ae">⚠️ IP غير صحيح</div>';return}
+  const p=ipStr.split('.').map(Number);
+  const f=p[0];
+  let dm='',dc='';
+  if(f>=1&&f<=126){dm='255.0.0.0';dc='/8'}else if(f>=128&&f<=191){dm='255.255.0.0';dc='/16'}else if(f>=192&&f<=223){dm='255.255.255.0';dc='/24'}else{dm='N/A';dc='N/A'}
+  const isLoop=f===127,isMcast=f>=224&&f<=239,isLink=p[0]===169&&p[1]===254,isBcast=ipStr==='255.255.255.255',isPriv=isPrivate(ipStr);
+  let special='';
+  if(isLoop)special='🔄 Loopback (localhost)';
+  else if(isMcast)special='📡 Multicast';
+  else if(isLink)special='🔗 Link-Local (APIPA)';
+  else if(isBcast)special='📢 Limited Broadcast';
+  else if(isPriv)special='🔒 Private (RFC 1918)';
+  else special='🌐 Public';
+  el.innerHTML=`<div class="card" style="margin-top:var(--s4)">
+    <div class="card-title">تحليل: ${ipStr}</div>
+    <div class="result-grid">
+      <div class="result-item"><div class="result-label">IP Class</div><div class="result-value">${getClass(ipStr)}</div></div>
+      <div class="result-item"><div class="result-label">Default Mask</div><div class="result-value">${dm} ${dc}</div></div>
+      <div class="result-item"><div class="result-label">النوع</div><div class="result-value">${special}</div></div>
+      <div class="result-item"><div class="result-label">Octet 1</div><div class="result-value">${p[0]} = ${bin8(p[0])}</div></div>
+      <div class="result-item"><div class="result-label">Octet 2</div><div class="result-value">${p[1]} = ${bin8(p[1])}</div></div>
+      <div class="result-item"><div class="result-label">Octet 3</div><div class="result-value">${p[2]} = ${bin8(p[2])}</div></div>
+      <div class="result-item"><div class="result-label">Octet 4</div><div class="result-value">${p[3]} = ${bin8(p[3])}</div></div>
+      <div class="result-item"><div class="result-label">32-bit Integer</div><div class="result-value">${ip2int(ipStr)}</div></div>
+    </div></div>`;
+}
+
+// CIDR
+function buildCIDR(){
+  const g=document.getElementById('cidr-grid');
+  let html='';
+  for(let i=8;i<=32;i++){
+    const mk=i===0?0:(0xFFFFFFFF<<(32-i))>>>0;
+    const tot=Math.pow(2,32-i);
+    const use=i>=31?(i===32?1:2):tot-2;
+    const mkS=int2ip(mk);
+    const cls=i<=16?'be':i<=24?'bg2':'bp';
+    html+=`<div class="cidr-item"><div class="cidr-prefix">/${i}</div><div class="cidr-info"><div class="cidr-mask">${mkS}</div><div class="cidr-hosts">${use.toLocaleString()} hosts</div></div><span class="badge ${cls}">${tot.toLocaleString()}</span></div>`;
+  }
+  g.innerHTML=html;
+}
+
+// PORTS
+const PD=[
+  {p:20,n:'FTP Data',t:'tcp',d:'نقل ملفات FTP — البيانات'},
+  {p:21,n:'FTP Control',t:'tcp',d:'تحكم في اتصال FTP'},
+  {p:22,n:'SSH',t:'tcp',d:'Secure Shell — اتصال مشفر'},
+  {p:23,n:'Telnet',t:'tcp',d:'اتصال بعيد غير مشفر'},
+  {p:25,n:'SMTP',t:'tcp',d:'إرسال البريد الإلكتروني'},
+  {p:53,n:'DNS',t:'both',d:'Domain Name System'},
+  {p:67,n:'DHCP Server',t:'udp',d:'توزيع IP تلقائياً — Server'},
+  {p:68,n:'DHCP Client',t:'udp',d:'طلب IP من DHCP — Client'},
+  {p:69,n:'TFTP',t:'udp',d:'Trivial FTP — نقل بسيط'},
+  {p:80,n:'HTTP',t:'tcp',d:'تصفح الويب غير المشفر'},
+  {p:110,n:'POP3',t:'tcp',d:'استقبال البريد'},
+  {p:123,n:'NTP',t:'udp',d:'مزامنة الوقت'},
+  {p:143,n:'IMAP',t:'tcp',d:'استقبال البريد الإلكتروني'},
+  {p:161,n:'SNMP',t:'udp',d:'إدارة الشبكة'},
+  {p:162,n:'SNMP Trap',t:'udp',d:'تنبيهات SNMP'},
+  {p:179,n:'BGP',t:'tcp',d:'Border Gateway Protocol'},
+  {p:389,n:'LDAP',t:'both',d:'دليل الخدمات — Active Directory'},
+  {p:443,n:'HTTPS',t:'tcp',d:'تصفح الويب المشفر TLS'},
+  {p:445,n:'SMB',t:'tcp',d:'مشاركة الملفات Windows'},
+  {p:465,n:'SMTPS',t:'tcp',d:'SMTP مشفر'},
+  {p:500,n:'IKE/IPsec',t:'udp',d:'VPN Key Exchange'},
+  {p:514,n:'Syslog',t:'udp',d:'تسجيل الأحداث'},
+  {p:587,n:'SMTP Auth',t:'tcp',d:'إرسال بريد مع مصادقة'},
+  {p:636,n:'LDAPS',t:'tcp',d:'LDAP مشفر'},
+  {p:993,n:'IMAPS',t:'tcp',d:'IMAP مشفر'},
+  {p:995,n:'POP3S',t:'tcp',d:'POP3 مشفر'},
+  {p:1433,n:'MSSQL',t:'tcp',d:'Microsoft SQL Server'},
+  {p:1723,n:'PPTP',t:'tcp',d:'Point-to-Point Tunneling VPN'},
+  {p:3306,n:'MySQL',t:'tcp',d:'قاعدة بيانات MySQL'},
+  {p:3389,n:'RDP',t:'both',d:'Remote Desktop Protocol'},
+  {p:5060,n:'SIP',t:'both',d:'VoIP Signaling'},
+  {p:5061,n:'SIPS',t:'tcp',d:'SIP مشفر'},
+  {p:8080,n:'HTTP Alt',t:'tcp',d:'HTTP بديل / Proxy'},
+  {p:8443,n:'HTTPS Alt',t:'tcp',d:'HTTPS بديل'},
+];
+let curFilter='all';
+function renderPorts(d){document.getElementById('ports-tbody').innerHTML=d.map(x=>`<tr><td><span class="badge bp mono">${x.p}</span></td><td><strong>${x.n}</strong></td><td>${x.t==='tcp'?'<span class="badge bb">TCP</span>':x.t==='udp'?'<span class="badge bg2">UDP</span>':'<span class="badge bpu">TCP/UDP</span>'}</td><td style="color:var(--color-text-muted)">${x.d}</td></tr>`).join('')}
+function filterPorts(t,btn){curFilter=t;document.querySelectorAll('#ports-tabs .tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');applyFilter()}
+function searchPorts(){applyFilter()}
+function applyFilter(){const q=document.getElementById('port-search').value.toLowerCase();let f=PD;if(curFilter!=='all')f=f.filter(x=>x.t===curFilter);if(q)f=f.filter(x=>x.p.toString().includes(q)||x.n.toLowerCase().includes(q)||x.d.includes(q));renderPorts(f)}
+
+// OSI
+const OSI=[
+  {n:7,name:'Application',ar:'التطبيق',cls:'be',proto:'HTTP, FTP, SMTP, DNS, DHCP, Telnet',dev:'L7 Firewall, Proxy'},
+  {n:6,name:'Presentation',ar:'العرض',cls:'bw',proto:'SSL/TLS, JPEG, MPEG, ASCII',dev:'Gateway'},
+  {n:5,name:'Session',ar:'الجلسة',cls:'bg2',proto:'NetBIOS, RPC, PPTP, SQL',dev:'Gateway'},
+  {n:4,name:'Transport',ar:'النقل',cls:'bs',proto:'TCP, UDP, SPX',dev:'Firewall, Load Balancer'},
+  {n:3,name:'Network',ar:'الشبكة',cls:'bp',proto:'IP, ICMP, OSPF, BGP, RIP',dev:'Router, L3 Switch'},
+  {n:2,name:'Data Link',ar:'ارتباط البيانات',cls:'bb',proto:'Ethernet, Wi-Fi, PPP, ARP',dev:'Switch, Bridge, NIC'},
+  {n:1,name:'Physical',ar:'المادية',cls:'bpu',proto:'Bits, Signals, 1000BASE-T',dev:'Hub, Repeater, Cable'},
+];
+function buildOSI(){document.getElementById('osi-layers').innerHTML=OSI.map(l=>`<div class="osi-layer"><div class="osi-num">${l.n}</div><div><div class="osi-name">${l.name} <span class="badge ${l.cls}" style="font-size:10px">${l.ar}</span></div><div class="osi-proto">${l.dev}</div></div><div class="osi-desc">${l.proto}</div></div>`).join('')}
+
+// BINARY
+function convBin(){
+  const ipStr=document.getElementById('bin-ip').value.trim();
+  const cidr=parseInt(document.getElementById('bin-mask').value);
+  const el=document.getElementById('binary-result');
+  if(!ipStr||!validIP(ipStr)){el.innerHTML='';return}
+  const ip=ip2int(ipStr),mk=(0xFFFFFFFF<<(32-cidr))>>>0,net=(ip&mk)>>>0,bcast=(net|(~mk>>>0))>>>0;
+  const row=(lbl,addr,hl)=>{
+    const pts=addr.split('.').map(Number);
+    let h=`<div style="margin-bottom:var(--s2)"><span style="color:var(--color-text-muted);font-size:var(--tx);display:inline-block;width:130px">${lbl}</span>`;
+    pts.forEach((o,i)=>{
+      const b=bin8(o);
+      h+='<span class="bsep">.</span>';
+      for(let j=0;j<8;j++){const bi=i*8+j;const nn=hl!==null&&bi<hl;h+=`<span class="${b[j]==='1'?'b1':'b0'}" style="${nn?'text-decoration:underline;text-underline-offset:3px':''}">${b[j]}</span>`}
+    });
+    h+=`<span style="color:var(--color-text-muted);font-size:var(--tx);margin-right:var(--s3)">${addr}</span></div>`;
+    return h;
+  };
+  el.innerHTML=`<div class="card" style="margin-top:var(--s4)"><div class="card-title">Binary — ${ipStr}/${cidr}</div><p style="font-size:var(--tx);color:var(--color-text-muted);margin-bottom:var(--s3)">الأرقام المسطّرة = Network bits | الباقي = Host bits</p><div class="binary-display">${row('IP Address',ipStr,cidr)}${row('Subnet Mask',int2ip(mk),cidr)}${row('Network Addr',int2ip(net),cidr)}${row('Broadcast',int2ip(bcast),cidr)}</div><div style="margin-top:var(--s4);font-size:var(--tx);color:var(--color-text-muted)">Network Bits: <strong style="color:var(--color-primary)">${cidr}</strong> | Host Bits: <strong style="color:var(--color-warning)">${32-cidr}</strong> | Usable Hosts: <strong>${cidr>=31?(cidr===32?1:2):(Math.pow(2,32-cidr)-2).toLocaleString()}</strong></div></div>`;
+}
+
+// INIT
+buildCIDR();renderPorts(PD);buildOSI();calcSubnet();
+</script>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(r => console.log('SW registered')).catch(e => console.log('SW error', e));
+  });
+}
+</script>
+</body>
+</html>
